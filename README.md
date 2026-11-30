@@ -30,6 +30,15 @@ Facts are rendered from one source, so the company name, stage, features, AWS st
 
 ## Deploy
 
+### Vercel (current)
+
+`vercel.json` sets the build command (`npm run build`) and the output directory (`dist`). The contact form posts to `api/contact.js`, a Vercel function.
+
+- Each lead is written to the function's runtime logs.
+- Set the `LEAD_WEBHOOK_URL` environment variable (Slack, Zapier, Make, etc.) to also receive each lead as JSON.
+
+### AWS (alternative)
+
 1. Fill in `site.config.json`, then run `npm run build`.
 2. Upload `dist/` to any static host. On AWS: put it in an S3 bucket behind CloudFront with Origin Access Control. Attach `aws/cloudfront-rewrite.js` as a viewer-request CloudFront Function, and add a custom error response that maps 403 and 404 to `/404.html` with status 404.
 3. **Contact form backend.** Deploy `aws/contact-form/` as a Node 20 Lambda behind an API Gateway HTTP API route `POST /api/contact`. Route `/api/*` from the CloudFront distribution to that API. Set these environment variables:
