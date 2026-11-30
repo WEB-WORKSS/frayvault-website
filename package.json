@@ -1,0 +1,13 @@
+{
+  "name": "frayvault-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Frayvault public website and in-browser product demo (static, no dependencies).",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node server.mjs",
+    "serve": "node server.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
