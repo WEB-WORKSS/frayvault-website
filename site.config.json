@@ -2,7 +2,7 @@
   "_readme": "The only file you edit per deployment. Empty values are left OFF the site (nothing is invented). Rebuild with: npm run build",
   "name": "Frayvault",
   "tagline": "Every freight invoice, verified.",
-  "domain": "",
+  "domain": "frayvault.space",
   "email": "",
   "legalName": "",
   "registrationCountry": "",
